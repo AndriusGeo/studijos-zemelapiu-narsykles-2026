@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mano žemėlapis</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe"
+      crossorigin="anonymous"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+      crossorigin="anonymous"
+    ></script>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@^6.18.0/dist/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row bg-primary pt-5" style="height: 5%">
+        <div class="col">Logotipas</div>
+        <div class="col-8"></div>
+        <div class="col text-end">Meniu</div>
+      </div>
+      <div class="row bg-primary" style="height: 95%">
+        <div class="col bg-subtle-inverse">
+          <div class="py-6">
+            <h5>Foninis žemėlapis</h5>
+            <div class="form-field">
+              <input
+                class="radio radio-sm"
+                name="radios"
+                type="radio"
+                id="basemapTopo"
+                value="basemapTopo"
+                checked
+              />
+              <label for="radioLabel">Topo</label>
+            </div>
+            <div class="form-field">
+              <input
+                class="radio radio-sm"
+                name="radios"
+                type="radio"
+                id="basemapNatural"
+                value="basemapNatural"
+              />
+              <label for="radioLabel2">Gamtinis</label>
+            </div>
+            <div class="form-field">
+              <input
+                class="radio radio-sm"
+                name="radios"
+                type="radio"
+                id="basemapOverview"
+                value="basemapOverview"
+              />
+              <label for="radioLabel2">Apžvalginis</label>
+            </div>
+          </div>
+          <div class="py-6">
+            <h5>Teminiai žemėlapiai</h5>
+            <div class="form-field mb-3">
+              <input
+                type="checkbox"
+                id="wmsLayerStat"
+                class="check"
+                value="https://www.geoportal.lt/mapproxy/pagd_civiline_sauga?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=pagd_civiline_sauga&STYLES=&FORMAT=image/png&TRANSPARENT=true&CRS=EPSG:3857&bbox={bbox-epsg-3857}&WIDTH=256&HEIGHT=256"
+              />
+              <div class="form-field-content">
+                <label for="wmsLayerStat"
+                  >Kolektyvinės apsaugos statiniai</label
+                >
+                <small class="form-text"
+                  >PAGD skelbiami civilinės saugos duomenys.</small
+                >
+              </div>
+            </div>
+            <div class="form-field mb-3">
+              <input
+                type="checkbox"
+                id="wmsLayerStat"
+                class="check"
+                value="http://localhost/qgisserver/gyventoju_statistika?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=gyventoju_bustu_surasymas&STYLES=&FORMAT=image/png&TRANSPARENT=true&CRS=EPSG:3857&bbox={bbox-epsg-3857}&WIDTH=256&HEIGHT=256"
+              />
+              <div class="form-field-content">
+                <label for="wmsLayerStat">Gyventojų statistikos duomenys</label>
+                <small class="form-text"
+                  >VDA skelbiami Vilniaus miesto gyventojų statisitkos
+                  duomenys.</small
+                >
+              </div>
+            </div>
+            <div class="form-field mb-3">
+              <input
+                type="checkbox"
+                id="wmsLayerStvk"
+                class="check"
+                value="https://www.geoportal.lt/mapproxy/vstt_stk?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=valstybiniai_draustiniai&STYLES=&FORMAT=image/png&TRANSPARENT=true&CRS=EPSG:3857&bbox={bbox-epsg-3857}&WIDTH=256&HEIGHT=256"
+              />
+              <div class="form-field-content">
+                <label for="wmsLayerStvk">Valstybiniai draustiniai</label>
+                <small class="form-text"
+                  >VSTT teikiami Saugomų teritorijų valstybės kadastro
+                  draustinių duomenys.</small
+                >
+              </div>
+            </div>
+            <div class="form-field">
+              <input
+                type="checkbox"
+                id="wmsLayerBokstai"
+                class="check"
+                value="http://localhost/qgisserver/gyventoju_statistika?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=bokstai&STYLES=&FORMAT=image/png&TRANSPARENT=true&CRS=EPSG:3857&bbox={bbox-epsg-3857}&WIDTH=256&HEIGHT=256"
+              />
+              <div class="form-field-content">
+                <label for="wmsLayerBokstai">Bokštai</label>
+                <small class="form-text">Lietuvos bokštų duomenys.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="map" class="col-8">Žemėlapis</div>
+      </div>
+    </div>
+    <script type="module" src="map.js"></script>
+  </body>
+</html>
