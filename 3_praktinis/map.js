@@ -47,9 +47,11 @@ basemapOverview.onchange = changeBaseMap;
 
 // WMS layers configuration
 const wmsLayerStat = document.getElementById("wmsLayerStat");
+const wmsLayerGyv = document.getElementById("wmsLayerGyv");
 const wmsLayerBokstai = document.getElementById("wmsLayerBokstai");
 const wmsLayerStvk = document.getElementById("wmsLayerStvk");
 
 wmsLayerStat.onchange = addWmsLayer;
+wmsLayerGyv.onchange = addWmsLayer;
 wmsLayerBokstai.onchange = addWmsLayer;
 wmsLayerStvk.onchange = addWmsLayer;
