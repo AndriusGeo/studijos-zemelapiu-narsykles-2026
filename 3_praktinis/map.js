@@ -15,8 +15,13 @@ map.on("click", (e) => {
     .addTo(map);
 });
 
-function addWmsLayer(wmsSource) {
+function toggleWmsLayer(wmsSource) {
   const url = wmsSource.target.value;
+  if (!wmsSource.target.checked) {
+    map.removeLayer(url);
+    map.removeSource(url);
+    return;
+  }
   map.addSource(url, {
     type: "raster",
     tiles: [url],
@@ -51,7 +56,7 @@ const wmsLayerGyv = document.getElementById("wmsLayerGyv");
 const wmsLayerBokstai = document.getElementById("wmsLayerBokstai");
 const wmsLayerStvk = document.getElementById("wmsLayerStvk");
 
-wmsLayerStat.onchange = addWmsLayer;
-wmsLayerGyv.onchange = addWmsLayer;
-wmsLayerBokstai.onchange = addWmsLayer;
-wmsLayerStvk.onchange = addWmsLayer;
+wmsLayerStat.onchange = toggleWmsLayer;
+wmsLayerGyv.onchange = toggleWmsLayer;
+wmsLayerBokstai.onchange = toggleWmsLayer;
+wmsLayerStvk.onchange = toggleWmsLayer;
