@@ -18,6 +18,8 @@
       crossorigin="anonymous"
     ></script>
 
+    <script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js"></script>
+
     <link
       rel="stylesheet"
       href="https://unpkg.com/maplibre-gl@^6.18.0/dist/maplibre-gl.css"
@@ -156,6 +158,19 @@
               <div class="form-field-content">
                 <label for="wmsLayerBokstai" class="fw-medium">Bokštai</label>
                 <small class="form-text">Lietuvos bokštų duomenys.</small>
+              </div>
+            </div>
+            <div class="form-field form-field-card">
+              <div class="switch switch-sm">
+                <input type="checkbox" id="pmtilesLayerGyv" />
+              </div>
+              <div class="form-field-content">
+                <label for="pmtilesLayerGyv" class="fw-medium"
+                  >Deklaruoti gyventojai</label
+                >
+                <small class="form-text"
+                  >Deklaruotų gyventojų skaičius gardelėse (PMTiles).</small
+                >
               </div>
             </div>
           </div>

@@ -1,5 +1,8 @@
 import * as maplibregl from "https://unpkg.com/maplibre-gl@^6.18.0/dist/maplibre-gl.mjs";
 
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol("pmtiles", protocol.tile);
+
 const map = new maplibregl.Map({
   container: "map",
   style: "../1_praktinis/basemapTopo.json",
@@ -60,3 +63,46 @@ wmsLayerStat.onchange = toggleWmsLayer;
 wmsLayerGyv.onchange = toggleWmsLayer;
 wmsLayerBokstai.onchange = toggleWmsLayer;
 wmsLayerStvk.onchange = toggleWmsLayer;
+
+// Funkcija pridedant gyventoju statistikos pmtiles faila
+
+function togglePmtilesLayer(event) {
+  if (!event.target.checked) {
+    map.removeLayer("deklaruoti_gyventojai");
+    map.removeSource("deklaruoti_gyventojai");
+    return;
+  }
+  const fileUrl = new URL("data/deklaruoti_gyventojai.pmtiles", location.href);
+  map.addSource("deklaruoti_gyventojai", {
+    type: "vector",
+    url: `pmtiles://${fileUrl}`,
+  });
+  map.addLayer({
+    id: "deklaruoti_gyventojai",
+    type: "fill-extrusion",
+    source: "deklaruoti_gyventojai",
+    "source-layer": "deklaruoti_gyventojai",
+    paint: {
+      "fill-extrusion-color": [
+        "step",
+        ["get", "gyv_sk"],
+        "#ffffb2",
+        11,
+        "#fed976",
+        51,
+        "#feb24c",
+        251,
+        "#fd8d3c",
+        1001,
+        "#f03b20",
+        5001,
+        "#bd0026",
+      ],
+      "fill-extrusion-opacity": 0.7,
+      "fill-extrusion-height": ["get", "gyv_sk"],
+    },
+  });
+}
+
+const pmtilesLayerGyv = document.getElementById("pmtilesLayerGyv");
+pmtilesLayerGyv.onchange = togglePmtilesLayer;
