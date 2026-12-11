@@ -2,4 +2,7 @@
   width: 20rem;
 }
 
+.popup-content {
+  max-height: 300px;
+}
 
